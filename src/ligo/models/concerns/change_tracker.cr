@@ -33,6 +33,7 @@ module ChangeTracker
     changelog.record_identifier = self.id.not_nil!
     changelog.changes = changed_record_values
     changelog.performer_id = Current.performer_id
+    changelog.tag = Current.tag
 
     changelog.save!
 
@@ -83,6 +84,11 @@ module ChangeTracker
     updated_at
     password
     password_updated_at
+    reset_password_token
+    reset_password_token_created_at
+    email_verification_token
+    email_verification_token_created_at
+    email_verification_token_expired_at
   )
 
   private def take_fields_snapshot(into kv)

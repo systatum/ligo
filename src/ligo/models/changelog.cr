@@ -7,6 +7,8 @@ module Ligo
     field :record_uuid, :uuid, null: true, blank: true
     field :changes, :json, null: true, blank: true
     field :performer_id, :big_int, null: true, blank: true
+    # Optional, app-defined audit context (for example a school id).
+    field :tag, :string, max_size: 64, null: true, blank: true
     field :created_at, :date_time, null: false, auto_now_add: true
     field :updated_at, :date_time, null: false, auto_now: true
 
@@ -31,6 +33,11 @@ module Ligo
         raise "Unsupported primary key type for change tracking: #{id.class}"
       end
     end
+
+    db_index :idx_ligo_changelog_tag_record, [:tag, :record_class, :record_id]
+    db_index :idx_ligo_changelog_record, [:record_class, :record_id]
+    db_index :idx_ligo_changelog_record_uuid, [:record_class, :record_uuid]
+    db_index :idx_ligo_changelog_performer, [:performer_id]
 
     enum ActionType
       CREATE

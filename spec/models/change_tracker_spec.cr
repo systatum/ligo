@@ -49,4 +49,34 @@ describe ChangeTracker do
   ensure
     Current.clear
   end
+  it "records the changelog tag from Current on the changelog entry" do
+    Current.set_tag("school:42")
+    tracked = create_user
+
+    log = Ligo::Changelog.filter(
+      record_class: "Ligo::User",
+      record_id: tracked.id,
+      action_type: Ligo::Changelog::ActionType::CREATE
+    ).first.not_nil!
+
+    log.tag.should eq "school:42"
+  ensure
+    Current.clear
+  end
+  it "omits sensitive authentication fields from changes" do
+    user = create_user
+    user.generate_password_reset_token
+    user.generate_email_verification_token!
+    user.save!
+
+    log = Ligo::Changelog.filter(
+      record_class: "Ligo::User",
+      record_id: user.id,
+      action_type: Ligo::Changelog::ActionType::UPDATE
+    ).first.not_nil!
+
+    changes = log.changes.to_s
+    changes.should_not contain "reset_password_token"
+    changes.should_not contain "email_verification_token"
+  end
 end

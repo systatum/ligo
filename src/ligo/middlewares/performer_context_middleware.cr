@@ -6,6 +6,9 @@ class PerformerContextPropagator < Sidekiq::Middleware::ClientEntry
     if (performer_id = Current.performer_id)
       job.extra_params = job.extra_params.merge({"performer_id" => JSON::Any.new(performer_id)})
     end
+    if (tag = Current.tag)
+      job.extra_params = job.extra_params.merge({"changelog_tag" => JSON::Any.new(tag)})
+    end
 
     yield
   end
@@ -15,6 +18,7 @@ class PerformerContextRestorer < Sidekiq::Middleware::ServerEntry
   def call(job : Sidekiq::Job, ctx : Sidekiq::Context, &block : -> Bool) : Bool
     performer_id = job.extra_params["performer_id"]?.try(&.as_i64?)
     Current.set_performer_id(performer_id)
+    Current.set_tag(job.extra_params["changelog_tag"]?.try(&.as_s?))
 
     yield
   ensure
