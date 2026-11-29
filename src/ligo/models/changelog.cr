@@ -7,6 +7,8 @@ module Ligo
     field :record_uuid, :uuid, null: true, blank: true
     field :changes, :json, null: true, blank: true
     field :performer_id, :big_int, null: true, blank: true
+    # Optional, app-defined audit context (for example a school id).
+    field :tag, :string, max_size: 64, null: true, blank: true
     field :created_at, :date_time, null: false, auto_now_add: true
     field :updated_at, :date_time, null: false, auto_now: true
 

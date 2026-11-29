@@ -33,6 +33,7 @@ module ChangeTracker
     changelog.record_identifier = self.id.not_nil!
     changelog.changes = changed_record_values
     changelog.performer_id = Current.performer_id
+    changelog.tag = Current.tag
 
     changelog.save!
 

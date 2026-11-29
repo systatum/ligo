@@ -8,6 +8,14 @@ module Current
     Fiber.current.sys_request_path = path
   end
 
+  def self.set_tag(tag : String?)
+    Fiber.current.sys_changelog_tag = tag
+  end
+
+  def self.tag : String?
+    Fiber.current.sys_changelog_tag
+  end
+
   def self.performer_id : Int64?
     Fiber.current.sys_authenticated_user_id
   end
@@ -28,5 +36,6 @@ module Current
     Fiber.current.sys_authenticated_user_id = nil
     Fiber.current.sys_request_ip = nil
     Fiber.current.sys_request_path = nil
+    Fiber.current.sys_changelog_tag = nil
   end
 end

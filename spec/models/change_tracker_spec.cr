@@ -49,4 +49,18 @@ describe ChangeTracker do
   ensure
     Current.clear
   end
+  it "records the changelog tag from Current on the changelog entry" do
+    Current.set_tag("school:42")
+    tracked = create_user
+
+    log = Ligo::Changelog.filter(
+      record_class: "Ligo::User",
+      record_id: tracked.id,
+      action_type: Ligo::Changelog::ActionType::CREATE
+    ).first.not_nil!
+
+    log.tag.should eq "school:42"
+  ensure
+    Current.clear
+  end
 end
