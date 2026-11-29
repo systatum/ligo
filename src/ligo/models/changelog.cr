@@ -34,6 +34,11 @@ module Ligo
       end
     end
 
+    db_index :idx_ligo_changelog_tag_record, [:tag, :record_class, :record_id]
+    db_index :idx_ligo_changelog_record, [:record_class, :record_id]
+    db_index :idx_ligo_changelog_record_uuid, [:record_class, :record_uuid]
+    db_index :idx_ligo_changelog_performer, [:performer_id]
+
     enum ActionType
       CREATE
       UPDATE
