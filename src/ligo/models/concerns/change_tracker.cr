@@ -84,6 +84,11 @@ module ChangeTracker
     updated_at
     password
     password_updated_at
+    reset_password_token
+    reset_password_token_created_at
+    email_verification_token
+    email_verification_token_created_at
+    email_verification_token_expired_at
   )
 
   private def take_fields_snapshot(into kv)
