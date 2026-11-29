@@ -7,9 +7,10 @@ class ModelSerializer
   end
 
   # not printing as a JSON string, but as a map
-  def self.soft_serialize(record)
-    serializer = new(record)
-    serializer.soft_serialize
+  def self.soft_serialize(record : Marten::Model?)
+    return nil unless record
+
+    new(record).soft_serialize
   end
 
   # dumps a whole collection straight to a JSON array, skipping the per-record soft_serialize/to_json dance
