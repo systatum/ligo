@@ -46,6 +46,7 @@ module SlugGenerator
   end
 
   macro included
+    include SlugLookup
     before_validation :generate_slug
 
     # find record by the slug field
