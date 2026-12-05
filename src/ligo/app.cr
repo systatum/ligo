@@ -1,4 +1,6 @@
 require "./schemas/concerns/**"
+require "./schemas/patchable_schema"
+require "./schemas/schema"
 require "./schemas/base_schema"
 require "./lib/**"
 require "./structs/**"
