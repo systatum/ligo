@@ -1,4 +1,4 @@
-class BaseSchema < Marten::Schema
+class BaseSchema < Ligo::Schema
   include SchemaDefiner
 
   property :user
