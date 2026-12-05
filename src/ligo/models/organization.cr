@@ -1,5 +1,5 @@
 module Ligo
-  class Organization < Marten::Model
+  class Organization < Ligo::Model
     include IdConcealer
     include ChangeTracker
     include SoftDeleter

@@ -4,7 +4,7 @@ module Ligo
   # (IdP). Each Realm brings its own upstream credentials (e.g. a Facebook
   # App), so the end user sees the correct branding during the OAuth
   # consent flow.
-  class Realm < Marten::Model
+  class Realm < Ligo::Model
     include SoftDeleter
 
     DEFAULT_MAX_ACK_RETRY_ATTEMPTS = 50
