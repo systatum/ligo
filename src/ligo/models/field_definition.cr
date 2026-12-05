@@ -1,5 +1,5 @@
 module Ligo
-  class FieldDefinition < Marten::Model
+  class FieldDefinition < Ligo::Model
     include IdConcealer
     include SoftDeleter
 

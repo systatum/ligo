@@ -1,5 +1,5 @@
 module Ligo
-  class FieldValue < Marten::Model
+  class FieldValue < Ligo::Model
     include SoftDeleter
 
     alias FVC = FieldValueConcerns

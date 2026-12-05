@@ -1,6 +1,8 @@
 module Ligo
   class User < MartenAuth::User
+    include ModelFunctions
     include IdConcealer
+    include SlugLookup
     include ChangeTracker
     include SoftDeleter
     include JwtPayloader

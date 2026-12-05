@@ -1,5 +1,5 @@
 module Ligo
-  class UploadedFile < Marten::Model
+  class UploadedFile < Ligo::Model
     include SoftDeleter
 
     field :id, :uuid, primary_key: true

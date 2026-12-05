@@ -1,7 +1,7 @@
 module Ligo
   # A durable, queryable attempt log for outbound webhook deliveries,
   # grouped by content_id.
-  class WebhookDelivery < Marten::Model
+  class WebhookDelivery < Ligo::Model
     include SoftDeleter
 
     field :id, :big_int, primary_key: true, auto: true

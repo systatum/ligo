@@ -1,5 +1,5 @@
 module Ligo
-  class Changelog < Marten::Model
+  class Changelog < Ligo::Model
     field :id, :big_int, primary_key: true, auto: true
     field :action_type, :enum, values: ActionType, null: false, blank: false
     field :record_class, :string, max_size: 255, null: false, blank: false

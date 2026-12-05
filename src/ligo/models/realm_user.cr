@@ -1,7 +1,7 @@
 module Ligo
   # A RealmUser is a federated identity link: it binds a User to a specific
   # Realm, equivalent to an OAuth `sub` (subject) claim, scoped per client.
-  class RealmUser < Marten::Model
+  class RealmUser < Ligo::Model
     include FieldEnumCoercer
 
     field :id, :big_int, primary_key: true, auto: true
