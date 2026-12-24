@@ -1,6 +1,7 @@
 # Stores JSON in a native MySQL JSON column, typed through the serializable option.
 class Ligo::JsonnField < Marten::DB::Field::Base
   alias AdditionalType = ::JSON::Any | ::JSON::Serializable
+  alias Parser = Proc(::String, ::JSON::Any | ::JSON::Serializable)
 
   # Caps documents well below the 16 MiB packet crystal-mysql can read back.
   MAX_DOCUMENT_BYTES = 8 * 1024 * 1024
@@ -17,6 +18,14 @@ class Ligo::JsonnField < Marten::DB::Field::Base
     **kwargs,
   )
     ensure_safe_default!
+  end
+
+  # Holds the parser the model macro builds for the field's value type.
+  setter parser : Parser = ->(json : ::String) { ::JSON.parse(json).as(AdditionalType) }
+
+  # Parses a JSON document into the value type this field exposes.
+  def parse(json : ::String) : ::JSON::Any | ::JSON::Serializable
+    @parser.call(json)
   end
 
   # Returns a fresh copy of the default so records never share one mutable value.
@@ -101,6 +110,8 @@ class Ligo::JsonnField < Marten::DB::Field::Base
     {% serializable_klass = field_kwargs && field_kwargs[:serializable] %}
     {% value_klass = serializable_klass ? serializable_klass.resolve : ::JSON::Any %}
     {% object_klass = value_klass != ::JSON::Any %}
+    {% json_list = value_klass.name.starts_with?("Ligo::JsonList(") %}
+    {% list_item = json_list ? value_klass.type_vars.first : nil %}
     {% if object_klass && !value_klass.ancestors.includes?(::JSON::Serializable) %}
       {% raise "jsonn serializable must include JSON::Serializable" %}
     {% end %}
@@ -110,7 +121,11 @@ class Ligo::JsonnField < Marten::DB::Field::Base
         {{ @type }}.new(
           {{ field_id.stringify }},
           {% unless kwargs.is_a?(NilLiteral) %}**{{ kwargs }}{% end %}
-        )
+        ).tap do |field|
+          field.parser = ->(json : ::String) {
+            {{ value_klass }}.from_json(json).as(::JSON::Any | ::JSON::Serializable)
+          }
+        end
       )
 
       {% if !model_klass.resolve.abstract? %}
@@ -132,6 +147,12 @@ class Ligo::JsonnField < Marten::DB::Field::Base
         end
 
         def {{ field_id }}=(@{{ field_id }} : {{ value_klass }}?); end
+
+        {% if list_item %}
+          def {{ field_id }}=(items : Array({{ list_item }}))
+            @{{ field_id }} = {{ value_klass }}.new(items)
+          end
+        {% end %}
 
         {% if object_klass %}
           def {{ field_id }}=({{ field_id }} : ::JSON::Serializable)

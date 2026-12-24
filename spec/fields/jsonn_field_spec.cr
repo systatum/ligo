@@ -121,4 +121,37 @@ describe Ligo::JsonnField do
 
     expect_raises(ArgumentError) { field.to_db(Ligo::JsonList.new([big])) }
   end
+
+  it "accepts a plain list through the setter" do
+    record = JsonnSpecRecord.new
+    record.tags = ["a", "b"]
+
+    record.tags.should eq ["a", "b"]
+  end
+
+  it "accepts a plain list when creating a record" do
+    escaped = "bell \e and quote \""
+    record = JsonnSpecRecord.create!(tags: [escaped])
+
+    JsonnSpecRecord.get!(id: record.id).tags.should eq [escaped]
+  end
+
+  it "accepts a plain list when updating a record" do
+    record = JsonnSpecRecord.create!
+    record.update!(tags: ["updated"])
+
+    JsonnSpecRecord.get!(id: record.id).tags.should eq ["updated"]
+  end
+
+  it "accepts a plain id list for a typed id field" do
+    record = JsonnSpecRecord.create!(member_ids: [3_i64, 4_i64])
+
+    JsonnSpecRecord.get!(id: record.id).member_ids.should eq [3_i64, 4_i64]
+  end
+
+  it "accepts a plain list for an untyped document" do
+    record = JsonnSpecRecord.create!(document: ["x", "y"])
+
+    JsonnSpecRecord.get!(id: record.id).document.should eq JSON.parse(%(["x", "y"]))
+  end
 end
