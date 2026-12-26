@@ -9,8 +9,8 @@ module Ligo
 
     field :id, :big_int, primary_key: true, auto: true
     field :name, :string, max_size: 255, null: false, blank: false
-    field :localized_name, :json, null: true, blank: true, serializable: LocalizedName
-    field :metadata, :json, null: true, blank: true, serializable: FieldMetadata::Base
+    field :localized_name, :jsonn, null: true, blank: true, serializable: LocalizedName
+    field :metadata, :jsonn, null: true, blank: true, serializable: FieldMetadata::Base
     field :resource_type, :int, null: false, index: true
     field :data_type, :int, null: false
     field :is_system_field, :bool, null: false, default: false
